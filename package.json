@@ -1,0 +1,18 @@
+{
+  "name": "minian-ort",
+  "version": "1.0.0",
+  "description": "Full-stack platform for Minian de Ort",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "cd backend && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
