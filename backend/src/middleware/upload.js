@@ -1,17 +1,20 @@
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const { uploadDir } = require('../config/env');
 
-const uploadDir = 'uploads';
+const uploadPath = path.isAbsolute(uploadDir)
+  ? uploadDir
+  : path.join(__dirname, '..', '..', uploadDir);
 
 // Create uploads directory if it doesn't exist
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
+if (!fs.existsSync(uploadPath)) {
+  fs.mkdirSync(uploadPath, { recursive: true });
 }
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, uploadDir);
+    cb(null, uploadPath);
   },
   filename: (req, file, cb) => {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);

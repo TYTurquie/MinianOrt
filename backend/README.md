@@ -13,16 +13,21 @@ npm install
 1. Create a `.env` file in the backend directory:
 
 ```env
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_NAME=minian_ort_dev
+DB_DIALECT=postgres
 DB_HOST=localhost
 DB_PORT=5432
+DB_NAME=minian_ort_dev
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_ENCRYPT=false
+# DB_INSTANCE=SQLEXPRESS
 JWT_SECRET=your-secret-key-change-in-production
 PORT=5000
 NODE_ENV=development
 HEBCAL_API_URL=https://www.hebcal.com/hebcal
 ```
+
+> Para SQL Server, cambia `DB_DIALECT=mssql` y usa el puerto `1433`.
 
 2. Initialize the database:
 

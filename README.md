@@ -30,9 +30,8 @@ MinianOrt/
 │   │   ├── controllers/     # Lógica de negocio
 │   │   ├── middleware/      # Middlewares (auth, etc)
 │   │   ├── services/        # Servicios (Hebcal, cache)
-│   │   ├── utils/           # Utilidades
 │   │   ├── migrations/      # Scripts de DB
-│   │   └── index.js         # Entry point
+│   │   └── server.js        # Entry point
 │   ├── uploads/             # Archivos subidos
 │   ├── package.json
 │   ├── .env.example
@@ -103,21 +102,32 @@ MinianOrt/
 
 ### Autenticación
 - `POST /api/auth/login` - Login admin
+- `GET /api/auth/me` - Obtener datos del admin autenticado
+- `POST /api/auth/admin` - Crear nuevo admin (requiere JWT)
 
 ### Público
-- `GET /api/public/banners` - Obtener banners
-- `GET /api/public/news` - Obtener noticias
-- `GET /api/public/reels` - Obtener videos
-- `GET /api/public/text/institutional` - Texto institucional
-- `GET /api/public/calendar?year=2026` - Calendario hebreo
+- `GET /api/banners` - Obtener banners activos
+- `GET /api/news` - Obtener noticias activas
+- `GET /api/news/featured` - Obtener noticias destacadas
+- `GET /api/videos` - Obtener videos activos
+- `GET /api/hebcal/calendar` - Obtener datos Hebcal cacheados
+- `GET /api/hebcal/config` - Obtener configuración actual de Hebcal
 
 ### Admin (requiere JWT)
-- `GET /api/admin/content` - Listar contenido
-- `POST /api/admin/content` - Crear contenido
-- `PUT /api/admin/content/:id` - Actualizar contenido
-- `DELETE /api/admin/content/:id` - Eliminar contenido
-- `GET /api/admin/hebcal-config` - Obtener config Hebcal
-- `PUT /api/admin/hebcal-config/:id` - Actualizar config
+- `POST /api/banners` - Crear banner con imagen
+- `PUT /api/banners/:id` - Actualizar banner
+- `DELETE /api/banners/:id` - Eliminar banner
+- `POST /api/news` - Crear noticia con imagen
+- `PUT /api/news/:id` - Actualizar noticia
+- `DELETE /api/news/:id` - Eliminar noticia
+- `POST /api/videos` - Crear video/reel
+- `PUT /api/videos/:id` - Actualizar video/reel
+- `DELETE /api/videos/:id` - Eliminar video/reel
+- `PUT /api/hebcal/config` - Actualizar configuración Hebcal
+- `POST /api/uploads` - Subir imagen genérica (campo `file`)
+
+### Archivos subidos
+- `GET /uploads/<filename>` - Acceder a archivos subidos
 
 ## 🚀 Quick Start
 
@@ -126,14 +136,10 @@ MinianOrt/
 ```bash
 cd backend
 npm install
-cp .env.example .env
+copy .env.example .env
 
 # Actualizar .env con credenciales PostgreSQL
-
-# Crear admin por defecto
 npm run seed
-
-# Iniciar servidor
 npm run dev
 ```
 
@@ -148,25 +154,29 @@ npm run dev
 Acceder a:
 - **Web:** http://localhost:5173
 - **API:** http://localhost:5000
-- **Admin:** http://localhost:5173/login
+- **Admin:** http://localhost:5173/admin/login
 
 ## 🔐 Autenticación
 
 ### Login
-```javascript
+```http
 POST /api/auth/login
-{
-  "email": "admin@minian.local",
-  "password": "admin123"
-}
+Content-Type: application/json
 
-Response:
+{
+  "email": "admin@minianort.com",
+  "password": "Admin@123456"
+}
+```
+
+Respuesta:
+```json
 {
   "token": "eyJhbGc...",
   "admin": {
     "id": "...",
-    "email": "admin@minian.local",
-    "name": "Administrator"
+    "email": "admin@minianort.com",
+    "fullName": "Admin Minian Ort"
   }
 }
 ```
@@ -299,4 +309,17 @@ frontend/src/hooks/useNewHook.js
 **Última actualización:** Mayo 2026  
 **Versión:** 1.0.0  
 **Estado:** En desarrollo
-"# MinianOrt"  
+
+---
+
+### Quick Start
+
+### Backend
+
+```bash
+cd c:\MinianOrt\backend
+npm install
+
+cd ..\frontend
+npm install
+```
