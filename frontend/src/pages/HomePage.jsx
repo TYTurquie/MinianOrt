@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useFetch } from '../hooks/useFetch'
 import { bannerService, videoService, newsService, hebcalService } from '../services'
 import Header from '../components/Header'
@@ -110,9 +111,9 @@ export default function HomePage() {
                     <div className="news-content">
                       <h3>{item.title}</h3>
                       <p>{item.excerp || item.content.substring(0, 150)}...</p>
-                      <a href={`/news/${item.id}`} className="read-more">
+                      <Link to={`/news/${item.id}`} className="read-more">
                         Leer más →
-                      </a>
+                      </Link>
                     </div>
                   </article>
                 ))}

@@ -1,4 +1,4 @@
-import { Routes, Route, useNavigate } from 'react-router-dom'
+import { NavLink, Routes, Route, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import AdminBanners from './sections/AdminBanners'
 import AdminVideos from './sections/AdminVideos'
@@ -24,21 +24,21 @@ export default function AdminDashboard() {
         </div>
 
         <nav className="sidebar-nav">
-          <a href="/admin" className="nav-item">
+          <NavLink to="/admin" end className="nav-item">
             📊 Dashboard
-          </a>
-          <a href="/admin/banners" className="nav-item">
+          </NavLink>
+          <NavLink to="/admin/banners" className="nav-item">
             🖼️ Banners
-          </a>
-          <a href="/admin/videos" className="nav-item">
+          </NavLink>
+          <NavLink to="/admin/videos" className="nav-item">
             🎬 Videos
-          </a>
-          <a href="/admin/news" className="nav-item">
+          </NavLink>
+          <NavLink to="/admin/news" className="nav-item">
             📰 Noticias
-          </a>
-          <a href="/admin/hebcal" className="nav-item">
+          </NavLink>
+          <NavLink to="/admin/hebcal" className="nav-item">
             📅 Calendario
-          </a>
+          </NavLink>
         </nav>
 
         <button onClick={handleLogout} className="logout-btn">

@@ -2,8 +2,7 @@ const CACHE_NAME = 'minian-ort-v1';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/src/main.jsx',
-  '/src/styles/index.css'
+  '/manifest.json'
 ];
 
 // Install event
