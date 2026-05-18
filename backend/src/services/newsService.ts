@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import type { News } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem';
 
 const NEWS_FILE = getDataPath('news.json');
 

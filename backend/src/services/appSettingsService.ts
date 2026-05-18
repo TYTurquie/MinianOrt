@@ -1,5 +1,5 @@
 import type { AppSettings } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getConfigPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getConfigPath } from '../utils/filesystem';
 
 const SETTINGS_FILE = getConfigPath('app-settings.json');
 

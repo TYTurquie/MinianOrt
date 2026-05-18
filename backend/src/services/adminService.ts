@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
-import { v4 as uuidv4 } from 'crypto';
+import { randomUUID } from 'crypto';
 import type { Admin } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem';
 
 const ADMINS_FILE = getDataPath('admins.json');
 
@@ -34,7 +34,7 @@ export const createAdmin = async (
 
   const passwordHash = await bcrypt.hash(password, 10);
   const admin: Admin = {
-    id: uuidv4(),
+    id: randomUUID(),
     username,
     passwordHash,
     email,

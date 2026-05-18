@@ -1,6 +1,6 @@
 import axios from 'axios';
 import type { HebcalConfig, HebcalEvent } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getCachePath, getConfigPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getCachePath, getConfigPath } from '../utils/filesystem';
 
 const HEBCAL_API_URL = process.env.HEBCAL_API_URL || 'https://www.hebcal.com/hebcal';
 const HEBCAL_CACHE_TTL = parseInt(process.env.HEBCAL_CACHE_TTL || '86400');

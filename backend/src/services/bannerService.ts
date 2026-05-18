@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import type { Banner } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem';
 
 const BANNERS_FILE = getDataPath('banners.json');
 

@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import type { Reel } from '../types/index.ts';
-import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem.ts';
+import { readJsonFile, writeJsonFile, getDataPath } from '../utils/filesystem';
 
 const REELS_FILE = getDataPath('reels.json');
 
