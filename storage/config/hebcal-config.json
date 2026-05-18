@@ -1,0 +1,12 @@
+{
+  "year": 2026,
+  "latitude": 32.0853,
+  "longitude": 34.7818,
+  "timezone": "Asia/Jerusalem",
+  "showMajor": true,
+  "showMinor": true,
+  "showModern": true,
+  "showZmanim": true,
+  "showOther": false,
+  "language": "en"
+}

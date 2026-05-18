@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/MinianOrt.jpg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#eeb77c" />
+    <meta name="description" content="MinianOrt - Plataforma web para la comunidad del Minian de Ort" />
+    
+    <!-- PWA Meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MinianOrt" />
+    <link rel="apple-touch-icon" href="/MinianOrt.jpg" />
+    
+    <!-- SEO -->
+    <meta name="keywords" content="Minian, Ort, comunidad, calendario hebreo, judaísmo" />
+    <meta name="author" content="MinianOrt" />
+    <meta property="og:title" content="MinianOrt - Comunidad Minian de Ort" />
+    <meta property="og:description" content="Plataforma web para la comunidad del Minian de Ort" />
+    <meta property="og:image" content="/MinianOrt.jpg" />
+    <meta property="og:url" content="https://minianort.org" />
+    
+    <title>MinianOrt - Comunidad Minian de Ort</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- PWA Service Worker registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(err => 
+            console.log('SW registration failed:', err)
+          );
+        });
+      }
+    </script>
+  </body>
+</html>

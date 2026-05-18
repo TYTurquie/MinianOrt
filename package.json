@@ -1,0 +1,55 @@
+{
+  "name": "minianort",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd . && vite",
+    "dev:backend": "cd backend && tsx watch src/server.ts",
+    "build": "npm run build:backend && npm run build:frontend",
+    "build:frontend": "tsc -b && vite build",
+    "build:backend": "cd backend && tsc",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start": "cd backend && node dist/server.js"
+  },
+  "workspaces": [
+    ".",
+    "backend"
+  ],
+  "dependencies": {
+    "axios": "^1.6.0",
+    "clsx": "^2.0.0",
+    "date-fns": "^3.0.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^6.20.0",
+    "swiper": "^11.0.0",
+    "tailwindcss": "^3.4.0",
+    "workbox-window": "^7.0.0",
+    "zustand": "^4.4.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@eslint/js": "^10.0.1",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@types/babel__core": "^7.20.5",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "autoprefixer": "^10.4.16",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "postcss": "^8.4.32",
+    "terser": "^5.47.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.13"
+  }
+}

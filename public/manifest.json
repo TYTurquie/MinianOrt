@@ -1,0 +1,74 @@
+{
+  "name": "MinianOrt - Comunidad Minian de Ort",
+  "short_name": "MinianOrt",
+  "description": "Plataforma web para la comunidad del Minian de Ort",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#eeb77c",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/MinianOrt.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/MinianOrt.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/MinianOrt.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/MinianOrt.jpg",
+      "sizes": "540x720",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "/MinianOrt.jpg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide"
+    }
+  ],
+  "categories": ["community", "news"],
+  "shortcuts": [
+    {
+      "name": "Ver noticias",
+      "short_name": "Noticias",
+      "description": "Acceso rápido a las últimas noticias",
+      "url": "/news",
+      "icons": [
+        {
+          "src": "/MinianOrt.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "name": "Ver calendario",
+      "short_name": "Calendario",
+      "description": "Acceso rápido al calendario hebreo",
+      "url": "/calendar",
+      "icons": [
+        {
+          "src": "/MinianOrt.jpg",
+          "sizes": "192x192",
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}

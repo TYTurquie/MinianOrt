@@ -1,0 +1,10 @@
+[
+  {
+    "id": "admin-1",
+    "username": "admin",
+    "passwordHash": "$2a$10$Vn/YM7Y6/m5YB6wP/QK1vevnNFNZCWHBrPQH1DPNmz8qB7L0JvC0m",
+    "email": "admin@minianort.org",
+    "createdAt": "2026-05-18T00:00:00Z",
+    "updatedAt": "2026-05-18T00:00:00Z"
+  }
+]

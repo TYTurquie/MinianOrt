@@ -1,0 +1,11 @@
+{
+  "appName": "MinianOrt",
+  "description": "Plataforma web para la comunidad del Minian de Ort",
+  "primaryColor": "#eeb77c",
+  "darkModeEnabled": false,
+  "showCalendar": true,
+  "showNews": true,
+  "showReels": true,
+  "maxBanners": 5,
+  "updatedAt": "2026-05-18T00:00:00Z"
+}
