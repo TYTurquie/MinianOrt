@@ -1,12 +1,13 @@
-const { News } = require('../models');
+const store = require('../data/store');
 const fs = require('fs');
 
 exports.getNews = async (req, res) => {
   try {
-    const news = await News.findAll({
-      where: { isActive: true },
-      order: [['publishedAt', 'DESC']]
-    });
+    const news = store
+      .getAll('news')
+      .filter((item) => item.isActive)
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+
     res.json(news);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch news', message: error.message });
@@ -15,11 +16,12 @@ exports.getNews = async (req, res) => {
 
 exports.getFeaturedNews = async (req, res) => {
   try {
-    const news = await News.findAll({
-      where: { isActive: true, featured: true },
-      limit: 5,
-      order: [['publishedAt', 'DESC']]
-    });
+    const news = store
+      .getAll('news')
+      .filter((item) => item.isActive && item.featured)
+      .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+      .slice(0, 5);
+
     res.json(news);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch featured news', message: error.message });
@@ -28,7 +30,7 @@ exports.getFeaturedNews = async (req, res) => {
 
 exports.getNewsById = async (req, res) => {
   try {
-    const news = await News.findByPk(req.params.id);
+    const news = store.findById('news', req.params.id);
 
     if (!news) {
       return res.status(404).json({ error: 'News not found' });
@@ -51,14 +53,15 @@ exports.createNews = async (req, res) => {
       imageUrl = `/uploads/${req.file.filename}`;
     }
 
-    const news = await News.create({
+    const news = store.createItem('news', {
       title,
       content,
       excerp,
       imageUrl,
       imagePath,
-      featured: featured || false,
-      publishedAt: publishedAt || new Date()
+      featured: featured === true || featured === 'true',
+      publishedAt: publishedAt ? new Date(publishedAt).toISOString() : new Date().toISOString(),
+      isActive: true
     });
 
     res.status(201).json(news);
@@ -69,31 +72,32 @@ exports.createNews = async (req, res) => {
 
 exports.updateNews = async (req, res) => {
   try {
-    const news = await News.findByPk(req.params.id);
+    const news = store.findById('news', req.params.id);
 
     if (!news) {
       return res.status(404).json({ error: 'News not found' });
     }
 
     const { title, content, excerp, featured, publishedAt, isActive } = req.body;
+    const updates = {};
 
     if (req.file) {
       if (news.imagePath && fs.existsSync(news.imagePath)) {
         fs.unlinkSync(news.imagePath);
       }
-      news.imagePath = req.file.path;
-      news.imageUrl = `/uploads/${req.file.filename}`;
+      updates.imagePath = req.file.path;
+      updates.imageUrl = `/uploads/${req.file.filename}`;
     }
 
-    news.title = title || news.title;
-    news.content = content || news.content;
-    news.excerp = excerp || news.excerp;
-    if (featured !== undefined) news.featured = featured;
-    if (publishedAt) news.publishedAt = publishedAt;
-    if (isActive !== undefined) news.isActive = isActive;
+    if (title !== undefined) updates.title = title;
+    if (content !== undefined) updates.content = content;
+    if (excerp !== undefined) updates.excerp = excerp;
+    if (featured !== undefined) updates.featured = featured === true || featured === 'true';
+    if (publishedAt !== undefined) updates.publishedAt = new Date(publishedAt).toISOString();
+    if (isActive !== undefined) updates.isActive = isActive === true || isActive === 'true';
 
-    await news.save();
-    res.json(news);
+    const updatedNews = store.updateItem('news', req.params.id, updates);
+    res.json(updatedNews);
   } catch (error) {
     res.status(500).json({ error: 'Failed to update news', message: error.message });
   }
@@ -101,7 +105,7 @@ exports.updateNews = async (req, res) => {
 
 exports.deleteNews = async (req, res) => {
   try {
-    const news = await News.findByPk(req.params.id);
+    const news = store.findById('news', req.params.id);
 
     if (!news) {
       return res.status(404).json({ error: 'News not found' });
@@ -111,7 +115,7 @@ exports.deleteNews = async (req, res) => {
       fs.unlinkSync(news.imagePath);
     }
 
-    await news.destroy();
+    store.deleteItem('news', req.params.id);
     res.json({ message: 'News deleted successfully' });
   } catch (error) {
     res.status(500).json({ error: 'Failed to delete news', message: error.message });

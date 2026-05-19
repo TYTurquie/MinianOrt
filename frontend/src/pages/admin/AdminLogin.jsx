@@ -67,11 +67,6 @@ export default function AdminLogin() {
             </button>
           </form>
 
-          <div className="demo-info">
-            <p><strong>Demo:</strong></p>
-            <p>Email: admin@minianort.com</p>
-            <p>Contraseña: Admin@123456</p>
-          </div>
         </div>
       </div>
     </div>

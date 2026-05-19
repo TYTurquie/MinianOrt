@@ -5,16 +5,16 @@ export default function BannerCarousel({ banners = [] }) {
   const [currentIndex, setCurrentIndex] = useState(0)
 
   useEffect(() => {
-    if (banners.length === 0) return
+     if (!banners?.length) return
 
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % banners.length)
     }, 5000)
 
     return () => clearInterval(interval)
-  }, [banners.length])
+  }, [banners])
 
-  if (banners.length === 0) {
+if (!banners?.length) {
     return <div className="banner-carousel empty">No hay banners disponibles</div>
   }
 

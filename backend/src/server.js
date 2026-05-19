@@ -4,9 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-
-const { sequelize, createDatabaseIfNotExists } = require('./config/sequelize');
-const { port, nodeEnv } = require('./config/env');
+const { port, nodeEnv, uploadDir } = require('./config/env');
 const routes = require('./routes');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -17,8 +15,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Ensure upload folder exists
+const uploadPath = path.join(__dirname, '../', uploadDir);
+if (!fs.existsSync(uploadPath)) {
+  fs.mkdirSync(uploadPath, { recursive: true });
+}
+
 // Serve static files from uploads directory
-app.use('/uploads', express.static(path.join(__dirname, '../', require('./config/env').uploadDir)));
+app.use('/uploads', express.static(uploadPath));
 
 // API routes
 app.use('/api', routes);
@@ -36,30 +40,8 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Database connection and server startup
-const startServer = async () => {
-  try {
-    // Create database if it does not exist (Postgres/MSSQL support)
-    await createDatabaseIfNotExists();
-
-    // Test database connection
-    await sequelize.authenticate();
-    console.log('Database connection successful');
-
-    // Run migrations
-    await sequelize.sync({ alter: false });
-    console.log('Database synchronized');
-
-    // Start server
-    app.listen(port, () => {
-      console.log(`Server running on http://localhost:${port} in ${nodeEnv} mode`);
-    });
-  } catch (error) {
-    console.error('Failed to start server:', error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+app.listen(port, () => {
+  console.log(`Server running on http://localhost:${port} in ${nodeEnv} mode`);
+});
 
 module.exports = app;

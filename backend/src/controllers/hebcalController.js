@@ -1,18 +1,9 @@
-const { HebcalConfig } = require('../models');
+const store = require('../data/store');
 const { fetchHebcalData } = require('../services/hebcalService');
 
 exports.getHebcalConfig = async (req, res) => {
   try {
-    let config = await HebcalConfig.findOne();
-
-    if (!config) {
-      const currentYear = new Date().getFullYear();
-      config = await HebcalConfig.create({
-        year: currentYear,
-        geonameid: '3435910'
-      });
-    }
-
+    const config = store.getHebcalConfig();
     res.json(config);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch Hebcal config', message: error.message });
@@ -22,24 +13,17 @@ exports.getHebcalConfig = async (req, res) => {
 exports.updateHebcalConfig = async (req, res) => {
   try {
     const { year, geonameid, showMajor, showMinor, showModern, showZmanim, daysInAdvance } = req.body;
+    const updates = {};
 
-    let config = await HebcalConfig.findOne();
+    if (year !== undefined) updates.year = Number(year);
+    if (geonameid !== undefined) updates.geonameid = geonameid;
+    if (showMajor !== undefined) updates.showMajor = showMajor === true || showMajor === 'true';
+    if (showMinor !== undefined) updates.showMinor = showMinor === true || showMinor === 'true';
+    if (showModern !== undefined) updates.showModern = showModern === true || showModern === 'true';
+    if (showZmanim !== undefined) updates.showZmanim = showZmanim === true || showZmanim === 'true';
+    if (daysInAdvance !== undefined) updates.daysInAdvance = Number(daysInAdvance);
 
-    if (!config) {
-      config = await HebcalConfig.create({
-        year: year || new Date().getFullYear()
-      });
-    }
-
-    if (year !== undefined) config.year = year;
-    if (geonameid) config.geonameid = geonameid;
-    if (showMajor !== undefined) config.showMajor = showMajor;
-    if (showMinor !== undefined) config.showMinor = showMinor;
-    if (showModern !== undefined) config.showModern = showModern;
-    if (showZmanim !== undefined) config.showZmanim = showZmanim;
-    if (daysInAdvance !== undefined) config.daysInAdvance = daysInAdvance;
-
-    await config.save();
+    const config = store.saveHebcalConfig(updates);
     res.json(config);
   } catch (error) {
     res.status(500).json({ error: 'Failed to update Hebcal config', message: error.message });
@@ -48,18 +32,9 @@ exports.updateHebcalConfig = async (req, res) => {
 
 exports.getHebcalData = async (req, res) => {
   try {
-    let config = await HebcalConfig.findOne();
-
-    if (!config) {
-      const currentYear = new Date().getFullYear();
-      config = await HebcalConfig.create({
-        year: currentYear,
-        geonameid: '3435910'
-      });
-    }
-
-    // Check if cache is valid (less than 24 hours old)
+    const config = store.getHebcalConfig();
     const now = new Date();
+
     if (config.cachedData && config.lastUpdated) {
       const lastUpdateTime = new Date(config.lastUpdated).getTime();
       const currentTime = now.getTime();
@@ -71,14 +46,8 @@ exports.getHebcalData = async (req, res) => {
       }
     }
 
-    // Fetch fresh data from Hebcal API
     const data = await fetchHebcalData(config);
-
-    // Update cache
-    config.cachedData = data;
-    config.lastUpdated = now;
-    await config.save();
-
+    store.saveHebcalConfig({ cachedData: data, lastUpdated: now.toISOString() });
     res.json(data);
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch Hebcal data', message: error.message });

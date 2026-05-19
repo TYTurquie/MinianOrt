@@ -1,4 +1,5 @@
-const { Admin } = require('../models');
+const bcrypt = require('bcryptjs');
+const store = require('../data/store');
 const { generateToken } = require('../services/authService');
 
 exports.login = async (req, res) => {
@@ -9,13 +10,13 @@ exports.login = async (req, res) => {
       return res.status(400).json({ error: 'Email and password required' });
     }
 
-    const admin = await Admin.findOne({ where: { email } });
+    const admin = store.findOne('admins', (entry) => entry.email.toLowerCase() === email.toLowerCase());
 
     if (!admin) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    const isPasswordValid = await admin.comparePassword(password);
+    const isPasswordValid = await bcrypt.compare(password, admin.password);
 
     if (!isPasswordValid) {
       return res.status(401).json({ error: 'Invalid credentials' });
@@ -42,7 +43,7 @@ exports.login = async (req, res) => {
 
 exports.me = async (req, res) => {
   try {
-    const admin = await Admin.findByPk(req.adminId);
+    const admin = store.findById('admins', req.adminId);
 
     if (!admin) {
       return res.status(404).json({ error: 'Admin not found' });
@@ -66,16 +67,18 @@ exports.createAdmin = async (req, res) => {
       return res.status(400).json({ error: 'Email and password required' });
     }
 
-    const existingAdmin = await Admin.findOne({ where: { email } });
+    const existingAdmin = store.findOne('admins', (entry) => entry.email.toLowerCase() === email.toLowerCase());
 
     if (existingAdmin) {
       return res.status(400).json({ error: 'Email already in use' });
     }
 
-    const admin = await Admin.create({
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const admin = store.createItem('admins', {
       email,
-      password,
-      fullName
+      password: hashedPassword,
+      fullName,
+      isActive: true
     });
 
     res.status(201).json({

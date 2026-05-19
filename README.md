@@ -8,7 +8,7 @@ Plataforma moderna fullstack para gestionar información del Minian de Ort, incl
 
 **Backend:**
 - Node.js + Express
-- PostgreSQL (Sequelize ORM)
+- JSON file persistence (no SQL database)
 - JWT para autenticación
 - Hebcal API integration
 

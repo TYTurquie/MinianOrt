@@ -5,18 +5,54 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import BannerCarousel from '../components/BannerCarousel'
 import './HomePage.css'
+import { useEffect, useState } from 'react'
 
 export default function HomePage() {
-  const { data: banners = [] } = useFetch(bannerService.getAll)
-  const { data: videos = [] } = useFetch(videoService.getAll)
-  const { data: news = [] } = useFetch(newsService.getFeatured)
-  const { data: calendarData } = useFetch(hebcalService.getCalendar)
+  const [news, setNews] = useState([])
+  const [videos, setVideos] = useState([])
+  const [banners, setBanners] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [fetchError, setFetchError] = useState(null)
+  const { data: calendarData, loading: calendarLoading, error: calendarError } = useFetch(hebcalService.getCalendar)
+
+  useEffect(() => {
+    const loadContent = async () => {
+      try {
+        setLoading(true)
+        const [bannerRes, videoRes, newsRes] = await Promise.all([
+          bannerService.getAll(),
+          videoService.getAll(),
+          newsService.getFeatured()
+        ])
+
+        setBanners(bannerRes.data || [])
+        setVideos(videoRes.data || [])
+        setNews(newsRes.data || [])
+      } catch (error) {
+        setFetchError(error.response?.data?.error || error.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    loadContent()
+  }, [])
 
   return (
     <>
       <Header />
       <div className="home-page">
         <BannerCarousel banners={banners} />
+
+        {fetchError && (
+          <section className="section about-section">
+            <div className="container">
+              <p style={{ color: 'red', textAlign: 'center' }}>
+                Error cargando contenido: {fetchError}
+              </p>
+            </div>
+          </section>
+        )}
 
         <section className="section about-section">
           <div className="container">
@@ -49,7 +85,7 @@ export default function HomePage() {
               <div className="calendar-container">
                 <p>Próximos eventos hebreos y zmanim</p>
                 <div className="events-list">
-                  {calendarData.events.slice(0, 10).map((event, idx) => (
+                  {calendarData.events.slice(0, 10)?.map((event, idx) => (
                     <div key={idx} className="event-item">
                       <span className="event-date">{event.date}</span>
                       <span className="event-title">{event.title}</span>
@@ -57,18 +93,20 @@ export default function HomePage() {
                   ))}
                 </div>
               </div>
+            ) : calendarError ? (
+              <p style={{ color: 'red' }}>Error cargando el calendario: {calendarError}</p>
             ) : (
               <p>Cargando evento del calendario...</p>
             )}
           </div>
         </section>
 
-        {videos.length > 0 && (
+        {videos?.length > 0 && (
           <section className="section videos-section">
             <div className="container">
               <h2>Multimedia</h2>
               <div className="videos-grid">
-                {videos.map((video) => (
+                {videos?.map((video) => (
                   <div key={video.id} className="video-card">
                     <div className="video-thumb">
                       {video.type === 'youtube' ? (
@@ -96,12 +134,12 @@ export default function HomePage() {
           </section>
         )}
 
-        {news.length > 0 && (
+        {news?.length > 0 && (
           <section id="news" className="section news-section">
             <div className="container">
               <h2>Noticias Destacadas</h2>
               <div className="news-grid">
-                {news.map((item) => (
+                {news?.map((item) => (
                   <article key={item.id} className="news-card">
                     {item.imageUrl && (
                       <div className="news-image">
@@ -110,7 +148,10 @@ export default function HomePage() {
                     )}
                     <div className="news-content">
                       <h3>{item.title}</h3>
-                      <p>{item.excerp || item.content.substring(0, 150)}...</p>
+                    <p>
+                        {item.excerpt || (item.content ? item.content.substring(0, 150) : '')}
+                          ...
+                    </p>
                       <Link to={`/news/${item.id}`} className="read-more">
                         Leer más →
                       </Link>
